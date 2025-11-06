@@ -1,6 +1,7 @@
 import 'dart:async'; // Required for the Timer
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '.'
 
 class TimerScreen extends StatefulWidget {
   const TimerScreen({super.key});

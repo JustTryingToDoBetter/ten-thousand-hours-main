@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 // We still need our custom arc widget
 import '../widgets/neon_progress_arc.dart'; 
-import '.timer_screen.dart';
+import 'timer_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart'; // <-- ADD THIS
+import 'package:next_10000_hours/providers/dashboard_provider.dart'; // <-- ADD THIS
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});

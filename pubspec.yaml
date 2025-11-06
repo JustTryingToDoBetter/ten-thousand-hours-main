@@ -1,0 +1,42 @@
+name: ten_thousand_hours
+description: Master Anything. One Hour at a Time.
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Firebase Core
+  firebase_core: ^3.1.0
+  firebase_auth: ^5.1.0
+  cloud_firestore: ^5.0.1
+
+  # State Management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5 # Not strictly necessary tonight, but good practice
+
+  # Navigation
+  go_router: ^14.1.0
+
+  # UI & Fonts
+  google_fonts: ^6.2.1
+  # We'll use a standard loader for now, add 'rive' here when ready
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  
+  # Riverpod Code Generator (good practice)
+  riverpod_generator: ^2.4.0
+  build_runner: ^2.4.9
+  custom_lint: ^0.6.4
+  riverpod_lint: ^2.3.10
+  
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

@@ -2,3 +2,9 @@
 pubspec.lock
 .flutter-plugins-dependencies
 /lib/firebase_options.dart
+/.idea
+/.vscode
+.DS_Store
+build/
+.packages
+.flutter-plugins

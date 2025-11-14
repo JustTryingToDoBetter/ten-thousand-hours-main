@@ -24,6 +24,7 @@ dependencies:
 
   # UI & Fonts
   google_fonts: ^6.2.1
+  fl_chart: ^0.68.0
   # We'll use a standard loader for now, add 'rive' here when ready
 
   shared_preferences: ^2.2.2

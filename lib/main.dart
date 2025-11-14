@@ -14,9 +14,9 @@ void main() async {
   // TODO: Initialize Firebase when ready
   // For now, Firebase is commented out to run without configuration
   // Uncomment and configure when you're ready to use Firebase:
-  // await Firebase.initializeApp(
-  //   options: DefaultFirebaseOptions.currentPlatform,
-  // );
+  await Firebase.initializeApp(
+     options: DefaultFirebaseOptions.currentPlatform,
+  );
 
   runApp(
     // Wrap entire app in ProviderScope for Riverpod

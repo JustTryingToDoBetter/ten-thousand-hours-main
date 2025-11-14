@@ -223,6 +223,79 @@ class DashboardNotifier extends StateNotifier<DashboardState> {
     await _saveSessions(updatedSessions);
   }
 
+  // Update an existing session
+  Future<void> updateSession(String sessionId, double newDuration, String newNotes) async {
+    // Find the session to update
+    final sessionIndex = state.recentSessions.indexWhere((s) => s.id == sessionId);
+    if (sessionIndex == -1) return; // Session not found
+
+    final oldSession = state.recentSessions[sessionIndex];
+    final durationDifference = newDuration - oldSession.durationHours;
+
+    // Create updated session
+    final updatedSession = Session(
+      id: oldSession.id,
+      skillId: oldSession.skillId,
+      date: oldSession.date,
+      durationHours: newDuration,
+      notes: newNotes,
+    );
+
+    // Update sessions list
+    final updatedSessions = List<Session>.from(state.recentSessions);
+    updatedSessions[sessionIndex] = updatedSession;
+
+    // Update the skill's total hours
+    final updatedSkills = state.skills.map((skill) {
+      if (skill.id == oldSession.skillId) {
+        return skill.copyWith(totalHours: skill.totalHours + durationDifference);
+      }
+      return skill;
+    }).toList();
+
+    state = DashboardState(
+      skills: updatedSkills,
+      activeSkillId: state.activeSkillId,
+      recentSessions: updatedSessions,
+      isLoading: false,
+    );
+
+    await _saveSkills(updatedSkills);
+    await _saveSessions(updatedSessions);
+  }
+
+  // Delete a session
+  Future<void> deleteSession(String sessionId) async {
+    // Find the session to delete
+    final session = state.recentSessions.firstWhere(
+      (s) => s.id == sessionId,
+      orElse: () => throw Exception('Session not found'),
+    );
+
+    // Remove session from list
+    final updatedSessions = state.recentSessions.where((s) => s.id != sessionId).toList();
+
+    // Subtract hours from the skill
+    final updatedSkills = state.skills.map((skill) {
+      if (skill.id == session.skillId) {
+        return skill.copyWith(
+          totalHours: (skill.totalHours - session.durationHours).clamp(0.0, double.infinity),
+        );
+      }
+      return skill;
+    }).toList();
+
+    state = DashboardState(
+      skills: updatedSkills,
+      activeSkillId: state.activeSkillId,
+      recentSessions: updatedSessions,
+      isLoading: false,
+    );
+
+    await _saveSkills(updatedSkills);
+    await _saveSessions(updatedSessions);
+  }
+
   Future<void> _saveSkills(List<Skill> skills) async {
     final prefs = await SharedPreferences.getInstance();
     final skillsJson = skills.map((s) => s.toJson()).toList();

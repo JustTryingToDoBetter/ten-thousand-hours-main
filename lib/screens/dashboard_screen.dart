@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../widgets/neon_progress_arc.dart';
 import './timer_screen.dart';
 import './add_skill_screen.dart';
+import './analytics_screen.dart';
 import '../providers/dashboard_provider.dart'; // <-- ADD THIS
 import '../screens/session_history_screen.dart'; // <-- ADD THIS
 import '../widgets/milestone_card.dart';
@@ -85,13 +86,27 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 children: [
                   _buildStatColumn('Total Hours', totalHours.toStringAsFixed(1)),
                   _buildStatColumn('Current Streak', '$streak Days'),
-                  IconButton(
-                    icon: const Icon(Icons.history),
-                    onPressed: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(builder: (_) => const SessionHistoryScreen()),
-                      );
-                    },
+                  Row(
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.bar_chart),
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(builder: (_) => const AnalyticsScreen()),
+                          );
+                        },
+                        tooltip: 'Analytics',
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.history),
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(builder: (_) => const SessionHistoryScreen()),
+                          );
+                        },
+                        tooltip: 'History',
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -252,7 +267,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     child: Row(
                       children: [
                         Text(
-                          skill.emoji,
+                          skill.emoji ?? '🎯',
                           style: const TextStyle(fontSize: 24),
                         ),
                         const SizedBox(width: 12),

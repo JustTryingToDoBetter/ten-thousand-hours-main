@@ -1,21 +1,23 @@
-import 'dart:async'; // Required for the Timer
+import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart'; // <-- ADD THIS
 import 'package:google_fonts/google_fonts.dart';
-import '.'
+import '../providers/dashboard_provider.dart'; // <-- ADD THIS
 
-class TimerScreen extends StatefulWidget {
+
+class TimerScreen extends ConsumerStatefulWidget {
   const TimerScreen({super.key});
 
   @override
-  State<TimerScreen> createState() => _TimerScreenState();
+  ConsumerState<TimerScreen> createState() => _TimerScreenState();
 }
 
-class _TimerScreenState extends State<TimerScreen> {
+class _TimerScreenState extends ConsumerState<TimerScreen> {
   // --- State Variables ---
   Timer? _timer;
   Duration _elapsed = Duration.zero;
   bool _isRunning = false;
-  
+
   // Controller for the notes text field
   final TextEditingController _notesController = TextEditingController();
 
@@ -56,12 +58,8 @@ class _TimerScreenState extends State<TimerScreen> {
     // --- MOCK LOGIC ---
     // For tonight's demo, we just print to the console.
     // In the next step, this is where we'd call:
-    // ref.read(firestoreServiceProvider).logSession(hours: hoursLogged, notes: notes);
+    ref.read(dashboardProvider.notifier).logSession(hoursLogged, notes);
     
-    print('--- SESSION LOGGED ---');
-    print('Hours: ${hoursLogged.toStringAsFixed(2)}');
-    print('Notes: $notes');
-    print('----------------------');
 
     // Go back to the dashboard
     Navigator.of(context).pop();
@@ -185,3 +183,4 @@ class _TimerScreenState extends State<TimerScreen> {
       ),
     );
   }
+}

@@ -11,10 +11,12 @@ void main() async {
   // Ensure Flutter is initialized
   WidgetsFlutterBinding.ensureInitialized();
   
-  // Initialize Firebase
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  // TODO: Initialize Firebase when ready
+  // For now, Firebase is commented out to run without configuration
+  // Uncomment and configure when you're ready to use Firebase:
+  // await Firebase.initializeApp(
+  //   options: DefaultFirebaseOptions.currentPlatform,
+  // );
 
   runApp(
     // Wrap entire app in ProviderScope for Riverpod
